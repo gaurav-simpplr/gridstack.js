@@ -13,7 +13,7 @@ import {
 import "gridstack/dist/gridstack.css";
 import "./demo.css";
 
-const CELL_HEIGHT = 50;
+const CELL_HEIGHT = 1;
 const BREAKPOINTS = [
   { c: 1, w: 700 },
   { c: 3, w: 850 },
@@ -21,12 +21,25 @@ const BREAKPOINTS = [
   { c: 8, w: 1100 },
 ];
 
-function Text({ content }: { content: string }) {
-  return <div className="w-full h-full">{content}</div>;
+function Tile({ content }: { content: string }) {
+  return (
+  <div className="card">
+  <div className="section">
+    <div className="title">Tile Title</div>
+    <div className="description">Tile Description</div>
+    <div className="content">{content}</div>
+  </div>
+  </div>
+  );
+}
+
+function Section() {
+  return <div className="section-container"></div>
 }
 
 const COMPONENT_MAP: ComponentMap = {
-  Text,
+  Tile,
+  Section
   // ... other components here
 };
 
@@ -40,86 +53,105 @@ const gridOptions: GridStackOptions = {
     layout: "moveScale",
     columnMax: 12,
   },
-  margin: 8,
+  // margin: 10,
+  margin: 0,
   cellHeight: CELL_HEIGHT,
+  sizeToContent: true,
   subGridOpts: {
+    sizeToContent: true,
     acceptWidgets: true,
     columnOpts: {
       breakpoints: BREAKPOINTS,
       layout: "moveScale",
     },
-    margin: 8,
-    minRow: 2,
+    // margin: 8,
+    margin: 0,
+    // minRow: 2,
+    minRow: 0, 
     cellHeight: CELL_HEIGHT,
   },
   children: [
+    // {
+    //   id: "item1",      
+    //   w: 12,
+    //   x: 0,
+    //   y: 0,      
+    //   // h: 10,
+    //   // h: 2,
+    //   sizeToContent: true,
+    //   // resizeToContentParent: ".card",
+    //   content: JSON.stringify({
+    //     name: "Tile",
+    //     props: { content: "Item 1" },
+    //   }),
+    // },
+    // {
+    //   id: "item2",
+    //   // h: 10,
+    //   w: 2,
+    //   x: 2,
+    //   y: 0,
+    //   sizeToContent: true,
+    //   content: JSON.stringify({
+    //     name: "Tile",
+    //     props: { content: "Item 2" },
+    //   }),
+    // },
     {
-      id: "item1",
-      h: 2,
-      w: 2,
-      x: 0,
-      y: 0,
-      content: JSON.stringify({
-        name: "Text",
-        props: { content: "Item 1" },
-      } satisfies ComponentDataType<ComponentProps<typeof Text>>), // if need type check
-    },
-    {
-      id: "item2",
-      h: 2,
-      w: 2,
-      x: 2,
-      y: 0,
-      content: JSON.stringify({
-        name: "Text",
-        props: { content: "Item 2" },
-      }),
-    },
-    {
-      id: "sub-grid-1",
-      h: 5,
+      id: "section1",
+      // h: 5,
       sizeToContent: true,
+      content: JSON.stringify({
+        name: "Section",
+        props: { 
+          id: "Section",
+          title: "Sub Grid 1 Container"
+        }
+      }),
       subGridOpts: {
         acceptWidgets: true,
         cellHeight: CELL_HEIGHT,
         alwaysShowResizeHandle: false,
         column: "auto",
-        minRow: 2,
-        layout: "list",
-        margin: 8,
+        // minRow: 2,
+        minRow: 0, 
+        // layout: "list",
+        // margin: 8,
+        margin: 0,
         children: [
           {
-            id: "sub-grid-1-title",
-            locked: true,
-            noMove: true,
-            noResize: true,
-            w: 12,
+            id: "tile1",
+            // locked: true,
+            // noMove: true,
+            // noResize: true,
+            w: 4,
             x: 0,
             y: 0,
+            // h: 2,
             content: JSON.stringify({
-              name: "Text",
-              props: { content: "Sub Grid 1 Title" },
-            }),
+              name: "Tile",
+              props: { content: "Tile 1 Content" },
+            }), // Removing the content property at all removes the widget itself even if get the data from the component mapping reference
           },
           {
-            id: "item3",
-            h: 2,
-            w: 2,
-            x: 0,
-            y: 1,
+            id: "tile2",
+            // h: 2,
+            w: 4,
+            x: 8,
+            y: 1,            
             content: JSON.stringify({
-              name: "Text",
+              name: "Tile",
               props: { content: "Item 3" },
             }),
           },
           {
-            id: "item4",
-            h: 2,
-            w: 2,
-            x: 2,
+            id: "tile3",
+            // h: 2,
+            w: 4,
+            x: 4,
             y: 0,
             content: JSON.stringify({
-              name: "Text",
+              name: "Tile",
               props: { content: "Item 4" },
             }),
           },
@@ -127,7 +159,7 @@ const gridOptions: GridStackOptions = {
       },
       w: 12,
       x: 0,
-      y: 2,
+      y: 2,      
     },
   ],
 };

@@ -4,7 +4,7 @@
 
 .grid-stack-item-content {
   text-align: center;
-  background-color: #18bc9c;
+  /* background-color: #18bc9c; */
 }
 
 .grid-stack-item-removing {
@@ -18,7 +18,7 @@
 /* make nested grid have slightly darker bg take almost all space (need some to tell them apart) so items inside can have similar to external size+margin */
 .grid-stack > .grid-stack-item.grid-stack-sub-grid > .grid-stack-item-content {
   background: rgba(0,0,0,0.1);
-  inset: 8px 8px;
+  inset: 0px 0px;
 }
 .grid-stack.grid-stack-nested {
   background: none;
@@ -34,4 +34,44 @@
 
 .h-full {
   height: 100%;
+}
+
+.section {
+  background-color: #8a84ca;
+  color: #fff;
+  /* padding: 15px; */
+  border: 1px solid black;
+  border-radius: 5px;
+}
+
+:root { --tile-gap: 8px; } /* tweak to taste */
+
+/* your inner card */
+.grid-stack .grid-stack-item .grid-stack-item-content .card {
+  /* background: var(--tile-bg, #fff); */
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  padding: 12px;
+}
+
+/* GridStack measures .grid-stack-item-content */
+.grid-stack .grid-stack-item .grid-stack-item-content {
+  box-sizing: border-box;  /* important */
+  padding: 0;              /* or keep it tiny; adds to measured height */
+  border: 0;               /* borders add height; avoid if you can */
+  margin: 0;               /* should be 0; margins aren’t inside height but can interfere */
+  overflow: auto;
+}
+
+.grid-stack .grid-stack-item .grid-stack-item-content {
+  /* padding: var(--tile-gap);         */
+  box-sizing: border-box;          
+  background: transparent;
+}
+
+/* Your inner content box — use padding here instead of GridStack margins */
+.grid-stack .grid-stack-item .grid-stack-item-content .section {
+  margin: 0;               /* collapse margins can create surprises */
+  padding: 8px 12px;       /* visual breathing room that you control */
+  line-height: 1.25;       /* avoid fractional line-heights if possible */
 }

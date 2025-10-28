@@ -3,6 +3,7 @@ import {
   useCallback,
   useLayoutEffect,
   useMemo,
+  useEffect,
   useRef,
 } from "react";
 import { useGridStackContext } from "./grid-stack-context";
@@ -19,15 +20,30 @@ export function GridStackRenderProvider({ children }: PropsWithChildren) {
     initialOptions,
   } = useGridStackContext();
 
+  const gridStackData = useGridStackContext();
+  // console.log('gridStackData', gridStackData);
+  // console.log('gridStack', gridStack?.el)
+
   const widgetContainersRef = useRef<Map<string, HTMLElement>>(new Map());
   const containerRef = useRef<HTMLDivElement>(null);
   const optionsRef = useRef<GridStackOptions>(initialOptions);
 
+  useEffect(() => {    
+    gridStack?.el?.querySelectorAll('.grid-stack-item').forEach(
+        (item) => {          
+          gridStack?.resizeToContent(item as HTMLElement);
+        }
+      );    
+  }, [gridStack]);
+
   const renderCBFn = useCallback(
     (element: HTMLElement, widget: GridStackWidget & { grid?: GridStack }) => {
+      console.log('widget', widget);
+      console.log('element', element);
       if (widget.id && widget.grid) {
         // Get or create the widget container map for this grid instance
         let containers = gridWidgetContainersMap.get(widget.grid);
+        console.log('containers', containers)
         if (!containers) {
           containers = new Map<string, HTMLElement>();
           gridWidgetContainersMap.set(widget.grid, containers);

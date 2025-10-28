@@ -13,6 +13,12 @@ export function GridStackProvider({
       if (obj.id && obj.content) {
         map.set(obj.id, obj);
       }
+
+        // ADD THIS: Add sub-grid containers even without content
+  if (obj.id && obj.subGridOpts) {
+    map.set(obj.id, obj);
+  }
+
       if (obj.subGridOpts?.children) {
         obj.subGridOpts.children.forEach((child: GridStackWidget) => {
           deepFindNodeWithContent(child);
@@ -22,6 +28,7 @@ export function GridStackProvider({
     initialOptions.children?.forEach((child: GridStackWidget) => {
       deepFindNodeWithContent(child);
     });
+    console.log('map', map)
     return map;
   });
 

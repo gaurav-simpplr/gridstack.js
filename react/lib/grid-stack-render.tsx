@@ -20,14 +20,17 @@ function parseWeightMetaToComponentData(
   let name = "";
   let props = {};
   try {
-    if (meta.content) {
-      const result = JSON.parse(meta.content) as {
-        name: string;
-        props: object;
-      };
-      name = result.name;
-      props = result.props;
-    }
+    // if (meta.content) {
+    //   const result = JSON.parse(meta.content) as {
+    //     name: string;
+    //     props: object;
+    //   };
+    //   name = result.name;
+    //   props = result.props;
+    // }
+    // console.log('meta', meta)
+    name = "Tile",
+    props = "Tile Content"
   } catch (e) {
     error = e;
   }
@@ -42,6 +45,8 @@ export function GridStackRender(props: { componentMap: ComponentMap }) {
   const { _rawWidgetMetaMap } = useGridStackContext();
   const { getWidgetContainer } = useGridStackRenderContext();
 
+  // console.log(_rawWidgetMetaMap)
+
   return (
     <>
       {Array.from(_rawWidgetMetaMap.value.entries()).map(([id, meta]) => {
@@ -53,6 +58,27 @@ export function GridStackRender(props: { componentMap: ComponentMap }) {
 
         if (!widgetContainer) {
           throw new Error(`Widget container not found for id: ${id}`);
+        }
+
+        if (meta.subGridOpts) {
+          const SubGridComponent = props.componentMap['SubGridContainer'];
+          if (!SubGridComponent) {
+            console.warn(`SubGridContainer component not found in componentMap for widget: ${id}`);
+            return null;
+          }
+          
+          return (
+            <GridStackWidgetContext.Provider key={id} value={{ widget: { id } }}>
+              {createPortal(
+                <SubGridComponent 
+                  id={id}
+                  subGridOpts={meta.subGridOpts}
+                  children={meta.subGridOpts.children}
+                />,
+                widgetContainer
+              )}
+            </GridStackWidgetContext.Provider>
+          );
         }
 
         return (
